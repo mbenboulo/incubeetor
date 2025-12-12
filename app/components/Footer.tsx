@@ -44,24 +44,6 @@ export default function Footer() {
               <li><p>123 Innovation Drive<br />Tech District, CA 94000</p></li>
             </ul>
           </div>
-
-          {/* Newsletter */}
-          <div>
-            <h4 className="font-bold text-white mb-6">Stay Updated</h4>
-            <div className="space-y-4">
-              <p className="text-sm text-slate-400">Join our newsletter to follow our journey.</p>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="bg-slate-800 border-none rounded-lg px-4 py-2 text-sm text-white w-full focus:ring-2 focus:ring-teal-500"
-                />
-                <button className="bg-teal-500 hover:bg-teal-400 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-                  Join
-                </button>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">

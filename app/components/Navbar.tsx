@@ -4,10 +4,12 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Heart } from 'lucide-react'
 import clsx from 'clsx'
+import { useContactModal } from '../providers'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { openModal } = useContactModal()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,7 +59,10 @@ export default function Navbar() {
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-500 transition-all duration-300 group-hover:w-full opacity-50"></span>
               </a>
             ))}
-            <button className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center gap-2">
+            <button
+              onClick={() => openModal()}
+              className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center gap-2"
+            >
               <Heart className="w-4 h-4 text-rose-400" fill="currentColor" />
               Support Us
             </button>
@@ -94,7 +99,13 @@ export default function Navbar() {
                 </a>
               ))}
               <div className="pt-2">
-                <button className="w-full bg-slate-900 text-white px-4 py-3 rounded-lg font-medium flex items-center justify-center gap-2">
+                <button
+                  onClick={() => {
+                    setIsOpen(false)
+                    openModal()
+                  }}
+                  className="w-full bg-slate-900 text-white px-4 py-3 rounded-lg font-medium flex items-center justify-center gap-2"
+                >
                   <Heart className="w-4 h-4 text-rose-400" fill="currentColor" />
                   Support Our Mission
                 </button>
