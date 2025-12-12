@@ -52,7 +52,7 @@ export default function Hero() {
 
             <div className="grid grid-cols-3 gap-6 max-w-lg border-t border-slate-200 pt-8">
               <div>
-                <div className="font-bold text-2xl text-slate-900 mb-1">90%</div>
+                <div className="font-bold text-2xl text-slate-900 mb-1">~70%</div>
                 <div className="text-xs text-slate-500 font-medium uppercase tracking-wide">Lower Cost</div>
               </div>
               <div>

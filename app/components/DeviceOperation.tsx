@@ -13,7 +13,7 @@ export default function DeviceOperation() {
     {
       icon: <BatteryCharging className="w-8 h-8 text-white" />,
       title: "Hybrid Power",
-      desc: "Connect to any power source to charge the PCM core. Once charged, it operates independently for hours without electricity."
+      desc: "You can heat the internal beeswax using electricity or any other available heat source. Once the wax is warm, the device runs on its own without needing constant power, ensuring reliable operation anywhere."
     },
     {
       icon: <Settings className="w-8 h-8 text-white" />,
@@ -44,7 +44,7 @@ export default function DeviceOperation() {
               key={idx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.3 }}
               transition={{ delay: idx * 0.1 }}
               className="bg-teal-700/50 backdrop-blur-sm border border-teal-500/30 rounded-2xl p-8 hover:bg-teal-700/70 transition-colors"
             >

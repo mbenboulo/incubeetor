@@ -42,7 +42,7 @@ export default function Impact() {
                   key={i}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 0.3 }}
                   transition={{ delay: i * 0.1 }}
                   className="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors"
                 >

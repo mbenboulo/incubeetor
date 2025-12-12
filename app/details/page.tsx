@@ -119,11 +119,11 @@ Our goal is to make life-saving technology accessible to every newborn, regardle
               key={section.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.3 }}
               transition={{ delay: idx * 0.1 }}
               className={`bg-white rounded-2xl overflow-hidden border transition-all duration-300 ${expandedSection === section.id
-                  ? 'border-teal-500 shadow-xl shadow-teal-900/5'
-                  : 'border-slate-200 hover:border-teal-300'
+                ? 'border-teal-500 shadow-xl shadow-teal-900/5'
+                : 'border-slate-200 hover:border-teal-300'
                 }`}
             >
               <button

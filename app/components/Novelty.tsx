@@ -12,7 +12,7 @@ export default function Novelty() {
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.3 }}
             transition={{ duration: 0.8 }}
           >
             <span className="text-blue-600 font-bold tracking-wider uppercase text-sm mb-4 block">Our Technology</span>
@@ -21,13 +21,13 @@ export default function Novelty() {
               <span className="text-teal-500">Revolution.</span>
             </h2>
             <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-              At the heart of Incubeetor lies an innovative Phase Change Material (PCM) thermal engine. It absorbs excess heat when the environment is hot and releases it when it cools, maintaining a perfect Goldilocks zone for the infant effortlessly.
+              At the heart of Incubeetor lies an innovative Phase Change Material (PCM) thermal engine. By absorbing and releasing heat, these materials demonstrate different properties which can be harnessed in our case to provide the right thermal environment for the infants.
             </p>
 
             <ul className="space-y-6">
               {[
-                { icon: <Zap className="w-5 h-5 text-teal-500" />, text: "Passive thermal regulation for up to 6 hours without electricity." },
-                { icon: <Cpu className="w-5 h-5 text-teal-500" />, text: "Smart hybrid drive kicks in automatically when PCM is depleted." },
+                { icon: <Zap className="w-5 h-5 text-teal-500" />, text: "Passive thermal regulation without electricity." },
+                { icon: <Cpu className="w-5 h-5 text-teal-500" />, text: "Hybrid device which can serve its purpose with or without electricity." },
                 { icon: <Shield className="w-5 h-5 text-teal-500" />, text: "Biocompatible, non-toxic materials safe for neonatal skin." },
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-4">
