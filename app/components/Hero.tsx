@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { ArrowRight, Thermometer, ShieldCheck, Battery } from 'lucide-react'
 
 export default function Hero() {
@@ -34,13 +35,13 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
-              <a
-                href="#details"
+              <Link
+                href="/details"
                 className="inline-flex items-center justify-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-xl font-semibold transition-all hover:bg-slate-800 hover:scale-105 shadow-lg shadow-slate-900/20"
               >
                 Discover the Innovation
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
               <a
                 href="#impact"
                 className="inline-flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-xl font-semibold transition-all hover:bg-slate-50 hover:border-slate-300"
