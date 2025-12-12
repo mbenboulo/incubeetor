@@ -1,67 +1,77 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import { Sparkles, Zap, Shield, Cpu } from 'lucide-react'
+
 export default function Novelty() {
   return (
-    <section id="novelty" className="py-20 px-4 bg-gray-50 scroll-smooth">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left - Content */}
-          <div>
-            <span className="inline-block px-3 py-1 bg-blue-100 text-blue-700 font-semibold tracking-wider uppercase text-xs rounded-full">
-              Innovation
-            </span>
-            
-            <h2 className="text-4xl lg:text-5xl font-black text-gray-900 mt-4 mb-6 tracking-tight">
-              Novel Technology
+    <section id="novelty" className="py-24 bg-slate-50 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <span className="text-blue-600 font-bold tracking-wider uppercase text-sm mb-4 block">Our Technology</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-6">
+              Phase Change Material <br />
+              <span className="text-teal-500">Revolution.</span>
             </h2>
-            
-            <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-              Our Incubeetor utilizes a proprietary passive-active hybrid thermal system. By leveraging phase-change materials combined with low-energy sensors, we maintain a constant, safe temperature environment.
+            <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+              At the heart of Incubeetor lies an innovative Phase Change Material (PCM) thermal engine. It absorbs excess heat when the environment is hot and releases it when it cools, maintaining a perfect Goldilocks zone for the infant effortlessly.
             </p>
 
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3 p-3 rounded-lg hover:bg-white transition-colors duration-200 group cursor-pointer">
-                <svg className="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5 group-hover:text-blue-700 transition-colors" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                </svg>
-                <span className="text-gray-700 group-hover:text-gray-900">Energy efficient design requiring minimal power</span>
-              </li>
-              
-              <li className="flex items-start gap-3 p-3 rounded-lg hover:bg-white transition-colors duration-200 group cursor-pointer">
-                <svg className="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5 group-hover:text-blue-700 transition-colors" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                </svg>
-                <span className="text-gray-700 group-hover:text-gray-900">Biocompatible materials safe for sensitive skin</span>
-              </li>
-              
-              <li className="flex items-start gap-3 p-3 rounded-lg hover:bg-white transition-colors duration-200 group cursor-pointer">
-                <svg className="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5 group-hover:text-blue-700 transition-colors" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                </svg>
-                <span className="text-gray-700 group-hover:text-gray-900">Smart sensors for real-time monitoring</span>
-              </li>
+            <ul className="space-y-6">
+              {[
+                { icon: <Zap className="w-5 h-5 text-teal-500" />, text: "Passive thermal regulation for up to 6 hours without electricity." },
+                { icon: <Cpu className="w-5 h-5 text-teal-500" />, text: "Smart hybrid drive kicks in automatically when PCM is depleted." },
+                { icon: <Shield className="w-5 h-5 text-teal-500" />, text: "Biocompatible, non-toxic materials safe for neonatal skin." },
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-4">
+                  <div className="mt-1 p-2 rounded-lg bg-teal-50 shadow-sm border border-teal-100">
+                    {item.icon}
+                  </div>
+                  <span className="text-slate-700 font-medium">{item.text}</span>
+                </li>
+              ))}
             </ul>
-          </div>
+          </motion.div>
 
-          {/* Right - Image */}
-          <div className="lg:order-last">
-            <div className="bg-white rounded-2xl shadow-xl p-2 border-2 border-gray-200 hover:border-blue-400 transition-all duration-300 group cursor-pointer hover:shadow-2xl">
-              <div className="relative aspect-video rounded-xl overflow-hidden bg-gray-100 group-hover:shadow-lg transition-shadow">
-                <img 
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtf9nMQWcDqPl8uVBeifcpo0CKNBPEZV5SwgfONZ4y2dZ1Waru_ebq30RqWZCAUHIpPlD9a4WTMHCoyVr9rRzNTW_r0BNmI-CRfeurRay5Vs6mhcBm6BiTmK9a3uL1j_EJMSsfsRWRlxsZsZtib-M2ShYvGmwsNFBO4l7_RSaVopoRRrI1slZD24SnVod7i_LN8VOb1kbZACNjpVakgy-nUax6jcgqVuLVjGVSCsnz9LPi5GFFxXzoYOr0iV0AX2QY9gy93fdsiAE"
-                  alt="Device technology"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          <div className="relative">
+            {/* Abstract Representation of PCM */}
+            <div className="relative aspect-square rounded-3xl overflow-hidden bg-white shadow-2xl border border-slate-200 p-8 flex items-center justify-center">
+              <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
+
+              {/* Central "Core" */}
+              <div className="relative w-64 h-64">
+                <div className="absolute inset-0 bg-teal-500/20 blur-3xl rounded-full animate-pulse" />
+                <div className="w-full h-full rounded-2xl bg-gradient-to-br from-teal-400 to-blue-500 flex items-center justify-center text-white shadow-xl relative z-10 overflow-hidden">
+                  <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
+                  <div className="text-center p-4">
+                    <Sparkles className="w-12 h-12 mx-auto mb-2 opacity-80" />
+                    <span className="font-bold text-2xl tracking-tight">PCM Core</span>
+                    <div className="text-xs opacity-70 mt-1">Thermal Battery</div>
+                  </div>
+                </div>
+
+                {/* Orbiting Elements */}
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-[-40px] border border-dashed border-teal-200 rounded-full z-0"
                 />
-                
-                {/* Status Badges */}
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-md text-xs font-mono text-blue-600 border border-blue-200 shadow-md">
-                  Temp: 37.5°C
-                </div>
-                
-                <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-md text-xs font-mono text-green-600 border border-green-200 shadow-md">
-                  Status: Stable
-                </div>
+                <motion.div
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-[-80px] border border-slate-100 rounded-full z-0"
+                />
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>

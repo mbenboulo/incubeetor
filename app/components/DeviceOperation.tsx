@@ -1,51 +1,60 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import { Settings, Truck, BatteryCharging } from 'lucide-react'
+
 export default function DeviceOperation() {
+  const steps = [
+    {
+      icon: <Truck className="w-8 h-8 text-white" />,
+      title: "Transport Ready",
+      desc: "Designed for rugged terrain. The device is compact, shock-resistant, and easily portable for ambulance or rural transport."
+    },
+    {
+      icon: <BatteryCharging className="w-8 h-8 text-white" />,
+      title: "Hybrid Power",
+      desc: "Connect to any power source to charge the PCM core. Once charged, it operates independently for hours without electricity."
+    },
+    {
+      icon: <Settings className="w-8 h-8 text-white" />,
+      title: "Intuitive Control",
+      desc: "A simplified interface requires minimal training, allowing healthcare workers to focus on the infant, not the machine."
+    }
+  ]
+
   return (
-    <section id="operation" className="py-24 px-4 bg-blue-600 text-white relative overflow-hidden scroll-smooth">
-      {/* Dot pattern background */}
-      <div 
-        className="absolute inset-0 opacity-5" 
-        style={{
-          backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)',
-          backgroundSize: '32px 32px'
-        }}
-      />
-      
-      <div className="max-w-4xl mx-auto relative z-10 text-center">
-        <h2 className="text-4xl lg:text-5xl font-black mb-12 tracking-tight">Device Operation</h2>
-        
+    <section id="operation" className="py-24 bg-teal-600 relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-white">
+        <div className="text-center mb-16">
+          <span className="inline-block px-3 py-1 rounded-full bg-teal-500/50 border border-teal-400/30 text-teal-50 text-xs font-bold tracking-wider uppercase mb-4">
+            Product Features
+          </span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6">Designed for Reality</h2>
+          <p className="text-teal-100 text-lg max-w-2xl mx-auto">
+            We stripped away complexity to create a device that performs where others fail.
+          </p>
+        </div>
+
         <div className="grid md:grid-cols-3 gap-8">
-          {/* Step 1 */}
-          <div className="bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl p-6 text-left transform transition-all hover:-translate-y-3 hover:bg-white/20 hover:border-white/50 duration-300 group cursor-pointer">
-            <div className="w-12 h-12 bg-white text-blue-600 rounded-full flex items-center justify-center font-black text-xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
-              1
-            </div>
-            <h3 className="text-xl font-bold mb-2">Setup</h3>
-            <p className="text-blue-50 text-sm leading-relaxed">
-              Easily unfold the portable unit and connect to a power source or insert the charged battery pack.
-            </p>
-          </div>
-
-          {/* Step 2 */}
-          <div className="bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl p-6 text-left transform transition-all hover:-translate-y-3 hover:bg-white/20 hover:border-white/50 duration-300 group cursor-pointer">
-            <div className="w-12 h-12 bg-white text-blue-600 rounded-full flex items-center justify-center font-black text-xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
-              2
-            </div>
-            <h3 className="text-xl font-bold mb-2">Calibrate</h3>
-            <p className="text-blue-50 text-sm leading-relaxed">
-              Use the intuitive digital panel to set the desired temperature. The smart system auto-calibrates in seconds.
-            </p>
-          </div>
-
-          {/* Step 3 */}
-          <div className="bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl p-6 text-left transform transition-all hover:-translate-y-3 hover:bg-white/20 hover:border-white/50 duration-300 group cursor-pointer">
-            <div className="w-12 h-12 bg-white text-blue-600 rounded-full flex items-center justify-center font-black text-xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
-              3
-            </div>
-            <h3 className="text-xl font-bold mb-2">Monitor</h3>
-            <p className="text-blue-50 text-sm leading-relaxed">
-              Place the infant safely inside. The external display provides constant vitals feedback.
-            </p>
-          </div>
+          {steps.map((step, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.1 }}
+              className="bg-teal-700/50 backdrop-blur-sm border border-teal-500/30 rounded-2xl p-8 hover:bg-teal-700/70 transition-colors"
+            >
+              <div className="w-16 h-16 rounded-2xl bg-teal-500 flex items-center justify-center mb-6 shadow-lg shadow-teal-900/20">
+                {step.icon}
+              </div>
+              <h3 className="text-xl font-bold mb-4">{step.title}</h3>
+              <p className="text-teal-100 leading-relaxed">{step.desc}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
